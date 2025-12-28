@@ -1,0 +1,20 @@
+FROM node:18-alpine
+
+# Install OpenSSL and other dependencies for Prisma (Because of using alpine version)
+RUN apk add --no-cache openssl libc6-compat
+
+WORKDIR /app
+
+# Install dependencies inside the container
+COPY package*.json ./
+RUN npm install
+
+# Copy the rest of the code
+COPY . .
+
+# Generate Prisma client (inside container, correct arch)
+RUN npx prisma generate
+
+EXPOSE 3000
+
+CMD ["npm", "run", "dev-pooling"]

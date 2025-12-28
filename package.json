@@ -1,0 +1,46 @@
+{
+  "name": "node-express-clean-boilerplate",
+  "version": "1.0.0",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon --watch src --exec node -r dotenv/config src/server.js",
+    "start": "node -r dotenv/config src/server.js",
+    "test": "jest --runInBand",
+    "lint": "eslint . --ext .js",
+    "bun:dev": "bun --watch src/server.js",
+    "bun:start": "bun src/server.js",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:migrate:deploy": "prisma migrate deploy",
+    "prisma:generate": "prisma generate",
+    "prisma:pull": "prisma db pull",
+    "prisma:studio": "prisma studio",
+    "db:use:pg": "copy prisma\\postgresql\\schema.prisma prisma\\schema.prisma && echo Switched to PostgreSQL",
+    "db:use:mysql": "copy prisma\\mysql\\schema.prisma prisma\\schema.prisma && echo Switched to MySQL"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.0.0",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.0",
+    "express": "^4.18.2",
+    "express-async-errors": "^3.1.1",
+    "express-rate-limit": "^6.7.0",
+    "helmet": "^7.0.0",
+    "http-status": "^2.1.0",
+    "http-status-codes": "^2.2.0",
+    "jsonwebtoken": "^9.0.0",
+    "prisma": "^5.0.0",
+    "prom-client": "^14.0.0",
+    "uuid": "^9.0.0",
+    "winston": "^3.9.0",
+    "winston-seq": "^0.1.0",
+    "zod": "^4.0.17"
+  },
+  "devDependencies": {
+    "eslint": "^9.33.0",
+    "jest": "^29.5.0",
+    "nodemon": "^2.0.22",
+    "prettier": "^3.6.2",
+    "supertest": "^7.1.4"
+  }
+}
